@@ -1,0 +1,36 @@
+{
+  "layer": "native_core",
+  "name": "mochiossil",
+  "version": "0.1.0",
+  "abi_version": "MBC1",
+  "entry_point": "mbjs_init_module",
+  "status": "verified",
+  "targets": {
+    "x86_64-windows": "./lib/mochiossil_x86_64.dll"
+  },
+  "exports": [
+    "aesCbcDecryptHex",
+    "aesCbcEncryptHex",
+    "aesCtrCryptHex",
+    "aesGcmDecryptHex",
+    "aesGcmEncryptHex",
+    "hmacSha1Hex",
+    "hmacSha256Hex",
+    "hmacSha512Hex",
+    "md5Hex",
+    "pbkdf2Hex",
+    "randomHex",
+    "sha1Hex",
+    "sha256Hex",
+    "sha384Hex",
+    "sha512Hex",
+    "timingSafeEqual"
+  ],
+  "sources": [
+    "src/mochiossil.c"
+  ],
+  "headers": [
+    "include/mochiossil.h",
+    "include/mochiossil_abi.h"
+  ]
+}

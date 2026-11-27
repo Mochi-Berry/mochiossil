@@ -1,0 +1,41 @@
+{
+  "name": "mochiossil",
+  "version": "0.1.0",
+  "layer": "package",
+  "description": "OpenSSL EVP-backed hash/HMAC/PBKDF2/AES primitives, C99 over the engine host image",
+  "status": "verified",
+  "entry": "./node_modules/src/index.js",
+  "layers": {
+    "js": "./node_modules/manifest.json",
+    "native": "./mochi_modules/manifest.json"
+  },
+  "abi_version": "MBC1",
+  "native_entry": "mbjs_init_module",
+  "runtime_exports": [
+    "aesCbcDecryptHex",
+    "aesCbcEncryptHex",
+    "aesCtrCryptHex",
+    "aesGcmDecryptHex",
+    "aesGcmEncryptHex",
+    "hmacSha1Hex",
+    "hmacSha256Hex",
+    "hmacSha512Hex",
+    "md5Hex",
+    "pbkdf2Hex",
+    "randomHex",
+    "sha1Hex",
+    "sha256Hex",
+    "sha384Hex",
+    "sha512Hex",
+    "timingSafeEqual"
+  ],
+  "build": {
+    "engine_include": "$ENGINE_INC",
+    "openssl_include": "$OPENSSL_INC",
+    "lib_dir": "./mochi_modules/lib",
+    "output": "./mochi_modules/lib/mochiossil_x86_64.dll",
+    "link_libs": [
+      "crypto"
+    ]
+  }
+}
