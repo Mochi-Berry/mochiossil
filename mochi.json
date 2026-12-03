@@ -1,0 +1,29 @@
+{
+  "name": "mochiossil",
+  "version": "0.1.0",
+  "kind": "native-module",
+  "runtime": "mochiberry",
+  "description": "OpenSSL-grade hash/HMAC/PBKDF2/AES primitives, C99 over the engine host image",
+  "license": "MIT",
+  "private": false,
+  "lookup": [
+    "mochi_modules",
+    "node_modules"
+  ],
+  "modules": {
+    "mochiossil": "./mochi_modules"
+  },
+  "nodePolyfills": false,
+  "abi": "MB_ABI",
+  "entrySymbol": "mbjs_init_module",
+  "binaries": {
+    "windows-x86_64": {
+      "core": "./mochi_modules/lib/mochiossil_x86_64.dll"
+    }
+  },
+  "build": {
+    "engine_include": "$ENGINE_INC",
+    "lib_dir": "./mochi_modules/lib",
+    "link_libs": []
+  }
+}
