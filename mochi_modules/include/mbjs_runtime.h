@@ -24,6 +24,8 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#else
+#include <dlfcn.h>
 #endif
 
 /* MBJS_ToCStringLen is a header inline over the exported MBJS_ToCStringLen2
@@ -87,13 +89,21 @@ static const char *mbjs_runtime_resolve(MBJSRuntime *rt)
         { "MBJS_AddModuleExportList", (void **)&rt->AddModuleExportList },
         { "MBJS_SetModuleExportList", (void **)&rt->SetModuleExportList },
     };
-    HMODULE host = GetModuleHandleA(NULL);
+#ifdef _WIN32
+    void *host = (void *)GetModuleHandleA(NULL);
+#else
+    void *host = dlopen(NULL, RTLD_NOW | RTLD_GLOBAL); /* Linux host: -rdynamic, Apple: -Wl,-export_dynamic */
+#endif
     size_t i;
 
     if (!host)
         return "host image";
     for (i = 0; i < sizeof(tab) / sizeof(tab[0]); i++) {
-        *tab[i].slot = (void *)GetProcAddress(host, tab[i].name);
+#ifdef _WIN32
+        *tab[i].slot = (void *)GetProcAddress((HMODULE)host, tab[i].name);
+#else
+        *tab[i].slot = dlsym(host, tab[i].name);
+#endif
         if (!*tab[i].slot)
             return tab[i].name;
     }

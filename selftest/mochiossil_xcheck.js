@@ -7,7 +7,7 @@
  */
 import { loadNative } from '../node_modules/mochinode/index.js';
 
-const n = await loadNative('mochiossil.dll');
+const n = await loadNative('mochiossil');
 const results = [];
 function check(name, got, want) {
     const ok = got === want;

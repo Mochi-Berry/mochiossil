@@ -8,7 +8,7 @@ import { loadNative } from '../../../node_modules/mochinode/index.js';
 
 let _m = null;
 async function ensure() {
-  if (!_m) _m = await loadNative('mochiossil.dll');
+  if (!_m) _m = await loadNative('mochiossil');
   return _m;
 }
 
